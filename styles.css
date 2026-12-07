@@ -13,7 +13,6 @@
 @media(max-width:767px){.artist-title,.artist-title:hover,.artist-title:active,.artist-title:focus,.artist-title:focus-visible,.artist-title:visited{color:#222;-webkit-tap-highlight-color:transparent}.artist-title.is-pressed{color:#999;transition:none}}
 .site-nav{display:flex;flex-direction:column;align-items:flex-start;margin-top:38px}
 .site-nav a{text-decoration:none}
-.site-nav a:hover,.site-nav a:focus-visible{color:#999}
 .about{margin-top:48px;max-width:980px;font-size:15px;line-height:1.35}
 .about h1,.about h2{font-size:inherit;font-weight:300;margin:0}
 .about h1{margin-bottom:38px}.about h1~p{margin:0 0 18px}
