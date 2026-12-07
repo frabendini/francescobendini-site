@@ -68,8 +68,7 @@ const pageNumber = document.getElementById("page-number");
 const pageTotal = document.getElementById("page-total");
 const zoomValue = document.getElementById("zoom-level");
 let pdf = null, page = 1, zoom = 1, renderTask = null, baseWidth = 0;
-const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs");
-pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs";
+let pdfjs = null;
 function updateControls() {
   pageNumber.textContent = String(page);
   pageTotal.textContent = pdf ? String(pdf.numPages) : "–";
@@ -98,6 +97,8 @@ async function renderPage() {
   updateControls();
 }
 try {
+  pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs";
   pdf = await pdfjs.getDocument({ url: selected.url }).promise;
   updateControls();
   await renderPage();
