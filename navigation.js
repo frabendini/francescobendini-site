@@ -7,6 +7,18 @@
   const header = main?.querySelector("header");
   const title = header?.querySelector(".artist-title");
   if (!main || !header || !title || !window.fetch || !history.pushState || !routes.has(location.pathname)) return;
+  const desktop = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
+  let previews;
+  function refreshPreviews() {
+    previews?.hide();
+    if (!desktop.matches || !main.querySelector('.about-cv')) return;
+    import(new URL('about/pdf-previews.js', root).href).then(module => {
+      previews = module;
+      module.attach(main, desktop);
+    }).catch(() => { /* Keep regular PDF links available offline. */ });
+  }
+  desktop.addEventListener('change', refreshPreviews);
+  refreshPreviews();
   const stateKey = "__portfolioScroll", entryKey = "__portfolioEntry";
   const positions = new Map();
   let entryCounter = 0;
@@ -91,6 +103,7 @@
       header.append(...headerNodes);
       for (const n of [...main.childNodes]) if (n !== header) n.remove();
       main.append(...bodyNodes);
+      refreshPreviews();
       document.title = doc.title;
       document.documentElement.lang = doc.documentElement.lang;
       const nextDescription = doc.querySelector('meta[name="description"]');
