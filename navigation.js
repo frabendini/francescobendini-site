@@ -12,7 +12,7 @@
   function refreshPreviews() {
     previews?.hide();
     if (!desktop.matches || !main.querySelector('.about-cv')) return;
-    import(new URL('about/pdf-previews.js', root).href).then(module => {
+    import(new URL('about/pdf-previews.js?v=2', root).href).then(module => {
       previews = module;
       module.attach(main, desktop);
     }).catch(() => { /* Keep regular PDF links available offline. */ });
