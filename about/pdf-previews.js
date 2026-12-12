@@ -34,7 +34,11 @@ const bound = new WeakSet();
 export function attach(main, desktop) {
   hide();
   main.querySelectorAll('.about-cv p a[href*=".pdf"]').forEach(link => {
-    const name = link.textContent.trim();
+    const name = {
+      '19860201JAMExtimit.PDF.pdf': 'extimacy',
+      'Morton_Boyer_2021-hyposubjects.pdf': 'hyposubjectivity',
+      'preview-9781474478533_A49301711.pdf': 'gray'
+    }[new URL(link.href).pathname.split('/').pop()];
     if (!images.has(name) || bound.has(link)) return;
     bound.add(link);
     function show() {
