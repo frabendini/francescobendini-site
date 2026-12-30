@@ -2,7 +2,7 @@
 (() => {
   const script = document.currentScript;
   const root = new URL(".", script.src);
-  const routes = new Set(["", "about/", "portrait/", "work-work-work/", "pasta/", "gorgos/"].map(path => new URL(path, root).pathname));
+  const routes = new Set(["", "about/", "portrait/", "work-work-work/", "pasta/", "gorgos/", "fil-zine-00/", "gargolla/"].map(path => new URL(path, root).pathname));
   const main = document.querySelector("main.layout");
   const header = main?.querySelector("header");
   const title = header?.querySelector(".artist-title");
